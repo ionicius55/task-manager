@@ -1,0 +1,55 @@
+<div class="task-list">
+    <h2>Lista de Tareas</h2>
+
+    <!-- Buscador -->
+    <div class="search-box">
+        <input type="text" [(ngModel)]="searchTerm" (input)="filterTasks()" placeholder="Buscar tareas...">
+    </div>
+
+    <!-- Estado: Cargando -->
+    @if (loading) {
+    <div class="status loading">Cargando tareas...</div>
+    }
+
+    <!-- Estado: Error -->
+    @if (error) {
+    <div class="status error">{{ error }}</div>
+    }
+
+    <!-- Estado: Sin datos -->
+    @if (!loading && filteredTasks.length === 0) {
+    <div class="status empty">No hay tareas</div>
+    }
+
+    <!-- Tabla de tareas -->
+    @if (!loading && filteredTasks.length > 0) {
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (task of filteredTasks; track task.id) {
+            <tr>
+                <td>{{ task.id }}</td>
+                <td>{{ task.title }}</td>
+                <td>
+                    <span [ngClass]="{ 'completada': task.completed, 'pendiente': !task.completed }">
+                        {{ task.completed ? ' Completada' : ' Pendiente' }}
+                    </span>
+                </td>
+                <td class="actions">
+                    <a [routerLink]="['/tasks/edit', task.id]" class="btn btn-edit">✏️</a>
+                    <button (click)="deleteTask(task)" class="btn btn-delete">🗑️</button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    }
+</div>
